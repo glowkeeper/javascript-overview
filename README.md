@@ -55,7 +55,8 @@ Node.js and type `node`.
 and end with star-slash */
 
 /**
-* This doc' uses the common convention of starting multi-line comments with slash-star-star
+* This doc' uses the common convention of starting multi-line
+* comments with slash-star-star
 * Then the comments themselves are on lines beginning with star
 * And the last line ends with star-star-slash
 **/
@@ -70,9 +71,9 @@ console.log("with a semicolon");
 console.log("without a semicolon")
 
 /**
-* Automatic semicolon insertion doesn't happen at every newline, though. For example,
-* a line starting with ( or [ may be treated as a continuation of the line before.
-* Hence, this overview uses semicolons.
+* Automatic semicolon insertion doesn't happen at every newline, though. For
+* example, a line starting with ( or [ may be treated as a continuation of the
+* line before. Hence, this overview uses semicolons.
 **/
 ```
 
@@ -107,15 +108,16 @@ JavaScript has a small set of primitive types: `number`, `bigint`, `string`, `bo
 30 % 4; // = 2
 18.5 % 7; // = 4.5
 
-// But because of floating point precision, some arithmetic expressions might not do what you expect
+// But because of floating point precision, some arithmetic expressions might
+// not do what you expect
 0.1 + 0.2; // = 0.30000000000000004
 
 // For really big integers there's BigInt, written with a trailing n
 2n ** 64n; // = 18446744073709551616n
 
 /**
-* Bitwise operations also work; when you perform a bitwise operation on a number,
-* it is first converted to a 32-bit integer.
+* Bitwise operations also work; when you perform a bitwise operation on a
+* number, it is first converted to a 32-bit integer.
 **/
 1 << 2; // = 4
 
@@ -147,8 +149,8 @@ Number.isNaN(0 / 0); // = true
 "Hello " + ["world", "!"]; // = "Hello world,!"
 
 /**
-* Template literals use backticks. They can include expressions and span several lines,
-* and are usually tidier than concatenation.
+* Template literals use backticks. They can include expressions and span several
+* lines, and are usually tidier than concatenation.
 **/
 const planet = "Mars";
 `Hello ${planet}, 1 + 1 is ${1 + 1}`; // = "Hello Mars, 1 + 1 is 2"
@@ -207,8 +209,8 @@ null === undefined; // = false
 "13" + !0; // = "13true"
 
 /**
-* false, null, undefined, NaN, 0, -0, 0n and "" are falsy; everything else is truthy.
-* Note that 0 is falsy and "0" is truthy, even though 0 == "0".
+* false, null, undefined, NaN, 0, -0, 0n and "" are falsy; everything else is
+* truthy. Note that 0 is falsy and "0" is truthy, even though 0 == "0".
 **/
 Boolean(0); // = false
 Boolean("0"); // = true
@@ -256,10 +258,11 @@ const author = "Steve";
 // author = "Billy"; // TypeError
 
 /**
-* However, const does not mean the value it holds is immutable — just that the variable
-* identifier cannot be reassigned. This has implications for arrays and objects, because
-* their contents can still be altered. Hence, it is often correct to declare an array or
-* an object const, even though the contents themselves might change.
+* However, const does not mean the value it holds is immutable — just that the
+* variable identifier cannot be reassigned. This has implications for arrays and
+* objects, because their contents can still be altered. Hence, it is often
+* correct to declare an array or an object const, even though the contents
+* themselves might change.
 **/
 const friends = ["Steve", "Andy", "James"];
 friends[2] = "Nathan"; // you can do this
@@ -268,7 +271,8 @@ friends[2] = "Nathan"; // you can do this
 let notYet;
 notYet; // = undefined
 
-// If you want to declare a couple of variables, then you could use a comma separator
+// If you want to declare a couple of variables, then you could use a comma
+// separator
 let first = 2, second = 4;
 
 // There's shorthand for performing math operations on variables:
@@ -286,8 +290,9 @@ if (true) {
 typeof secret; // = "undefined"
 
 /**
-* There's also var, which you'll see in older code. It is scoped to the enclosing function
-* (or is global, at the top level of a script) and ignores blocks.
+* There's also var, which you'll see in older code. It is scoped to the
+* enclosing function (or is global, at the top level of a script) and ignores
+* blocks.
 **/
 if (true) {
     var leaky = 42;
@@ -295,15 +300,17 @@ if (true) {
 leaky; // = 42
 
 /**
-* Declarations are 'hoisted', meaning JavaScript knows about them from the start of their scope.
-* A var is undefined until assigned. A let or const can't be touched at all before its
-* declaration; that region is called the 'temporal dead zone', and using it is a ReferenceError.
+* Declarations are 'hoisted', meaning JavaScript knows about them from the start
+* of their scope. A var is undefined until assigned. A let or const can't be
+* touched at all before its declaration; that region is called the 'temporal
+* dead zone', and using it is a ReferenceError.
 **/
 
 /**
-* In old-style 'sloppy mode', assigning to an undeclared name silently creates a global
-* variable, which is probably not what you want. In 'strict mode' it's an error. Modules and
-* class bodies are always strict; in other files you can opt in by writing "use strict" at the top.
+* In old-style 'sloppy mode', assigning to an undeclared name silently creates a
+* global variable, which is probably not what you want. In 'strict mode' it's an
+* error. Modules and class bodies are always strict; in other files you can opt
+* in by writing "use strict" at the top.
 **/
 ```
 
@@ -369,7 +376,8 @@ for (const pet of ["cat", "dog", "hamster", "hedgehog"]) {
 }
 myPets; // = "cat dog hamster hedgehog "
 
-// The for/in statement iterates over the property names of an object (inherited ones too)
+// The for/in statement iterates over an object's property names, including
+// inherited ones
 const person = { fname: "Paul", lname: "Ken", age: 18 };
 let description = "";
 for (const key in person) {
@@ -384,9 +392,10 @@ if (house.size === "big" && house.colour === "blue") {
 }
 
 /**
-* && and || 'short circuit': the right-hand side is only evaluated if it's needed.
-* They return one of their operands, so || has long been used to set default values.
-* However, it replaces every falsy value. The ?? operator only replaces null and undefined.
+* && and || 'short circuit': the right-hand side is only evaluated if it's
+* needed. They return one of their operands, so || has long been used to set
+* default values. However, it replaces every falsy value. The ?? operator only
+* replaces null and undefined.
 **/
 const volume = 0;
 volume || 11; // = 11
@@ -396,8 +405,8 @@ volume ?? 11; // = 0
 volume > 0 ? "noisy" : "quiet"; // = "quiet"
 
 /**
-* The switch statement checks for equality with ===.
-* Use break after each case or the cases after the matching one will be executed too.
+* The switch statement checks for equality with ===. Use break after each case
+* or the cases after the matching one will be executed too.
 **/
 const grade = "B";
 switch (grade) {
@@ -429,8 +438,9 @@ function shout(thing) {
 shout("foo"); // = "FOO"
 
 /**
-* Note that the value to be returned must start on the same line as the return keyword,
-* otherwise you'll always return undefined due to automatic semicolon insertion.
+* Note that the value to be returned must start on the same line as the return
+* keyword, otherwise you'll always return undefined due to automatic semicolon
+* insertion.
 **/
 
 // ES6 introduced 'arrow functions', a shorter syntax
@@ -464,23 +474,25 @@ total(1, 2, 3); // = 6
 square(3, "ignored"); // = 9
 
 /**
-* Functions can be passed to other functions. For example, setTimeout calls a function later.
-* (setTimeout isn't part of the language itself; it is provided by browsers and Node.js.)
+* Functions can be passed to other functions. For example, setTimeout calls a
+* function later. (setTimeout isn't part of the language itself; it is provided
+* by browsers and Node.js.)
 **/
 function wakeUp() {
     console.log("this is printed about a second later");
 }
 setTimeout(wakeUp, 1000);
 
-// Functions don't need a name - you can write one directly into the arguments of another
+// Functions don't need a name - you can write one directly into the arguments
+// of another
 setTimeout(() => {
     console.log("so is this");
 }, 1000);
 
 /**
-* One of JavaScript's most powerful features is closures. If a function is defined inside
-* another function, the inner function has access to all the outer function's variables,
-* even after the outer function exits.
+* One of JavaScript's most powerful features is closures. If a function is
+* defined inside another function, the inner function has access to all the
+* outer function's variables, even after the outer function exits.
 **/
 function sayHelloLater(name) {
     const message = `Hello, ${name}!`;
@@ -511,7 +523,8 @@ Objects are collections of properties, each pairing a key with a value. In JavaS
 as simple records and as the building blocks of object-oriented programming.
 
 ```js
-// Keys are strings (or symbols), but quotes aren't needed if they're valid identifiers
+// Keys are strings (or symbols), but quotes aren't needed if they're valid
+// identifiers
 const myObj = { myKey: "myValue", "my other key": 4 };
 
 // Properties can be accessed using the subscript syntax,
@@ -536,12 +549,12 @@ const place = { city, country: "Spain" };
 // 'Destructuring' pulls values out of objects (and arrays) into variables
 const { country } = place;
 country; // = "Spain"
-// Arrays are destructured by position, and you can give a default in case a value is missing
+// Arrays are destructured by position. A default covers a missing value
 const [gold, silver = "nobody"] = ["Andy"];
 gold; // = "Andy"
-silver; // = "nobody", because the array on the right has no second element, so the default is used
+silver; // = "nobody": no second element, so use the default
 const [winner, runnerUp = "nobody"] = ["Andy", "James"];
-runnerUp; // = "James", because there is a second element, so the default is ignored
+runnerUp; // = "James": the default is ignored
 
 // 'Spread' copies properties into a new object (a shallow copy)
 const moved = { ...place, city: "Seville" };
@@ -551,7 +564,8 @@ place.city; // = "Madrid"
 // Objects are compared by identity, not contents
 ({}) === ({}); // = false
 
-// Objects can contain functions, called methods, which can refer to the object using this
+// Objects can contain functions, called methods, which can use this to refer
+// to the object
 const greeter = {
     myString: "Hello world!",
     myFunc() {
@@ -561,9 +575,10 @@ const greeter = {
 greeter.myFunc(); // = "Hello world!"
 
 /**
-* What this refers to depends on how a function is called, not where it's defined.
-* Detach a method from its object and this is lost. In strict mode it's undefined, so the
-* call below throws a TypeError. (In sloppy mode it's the global object.)
+* What this refers to depends on how a function is called, not where it's
+* defined. Detach a method from its object and this is lost. In strict mode it's
+* undefined, so the call below throws a TypeError. (In sloppy mode it's the
+* global object.)
 **/
 const detached = greeter.myFunc;
 // detached(); // TypeError
@@ -580,9 +595,9 @@ addTo.call(greeter, " And Hello Moon!"); // = "Hello world! And Hello Moon!"
 addTo.apply(greeter, [" And Hello Sun!"]); // = "Hello world! And Hello Sun!"
 
 /**
-* Arrow functions are different: they have no this of their own, and use the one from the
-* surrounding code. That makes them handy for callbacks inside methods, and a poor choice
-* for methods themselves.
+* Arrow functions are different: they have no this of their own, and use the one
+* from the surrounding code. That makes them handy for callbacks inside methods,
+* and a poor choice for methods themselves.
 **/
 const team = {
     name: "Reds",
@@ -614,8 +629,8 @@ Object.getPrototypeOf(carl) === personPrototype; // = true
 Object.hasOwn(carl, "greet"); // = false
 
 /**
-* A constructor is a function called with the new operator. The new object's prototype is
-* taken from the constructor's prototype property.
+* A constructor is a function called with the new operator. The new object's
+* prototype is taken from the constructor's prototype property.
 **/
 function Graph() {
     this.vertices = [];
@@ -653,7 +668,7 @@ class Person {
 
 new Person("Steve").introduceSelf(); // = "Hi! I'm Steve"
 
-// A subclass inherits from its parent, adding and redefining whatever needs to differ
+// A subclass inherits from its parent, adding or redefining what it needs to
 class Student extends Person {
     #year; // names starting with # are private
 
@@ -718,7 +733,7 @@ mixed.join(";"); // = "32;false;js;12;56;90"
 // slice copies part of an array, from index 1 (included) to 4 (excluded)
 mixed.slice(1, 4).join(); // = "false,js,12"
 
-// splice changes the array itself: here, removing 4 elements starting at index 2
+// splice changes the array itself: here, removing 4 elements from index 2
 mixed.splice(2, 4).join(); // = "js,12,56,90"
 mixed.length; // = 2
 
@@ -741,8 +756,9 @@ numbers.includes(10); // = true
 numbers.forEach((x) => console.log(x));
 
 /**
-* Beware: by default, sort compares elements as strings. Pass a comparison function for numbers.
-* sort also changes the array itself, whereas toSorted returns a sorted copy.
+* Beware: by default, sort compares elements as strings. Pass a comparison
+* function for numbers. sort also changes the array itself, whereas toSorted
+* returns a sorted copy.
 **/
 numbers.toSorted().join(); // = "1,10,2,5"
 numbers.toSorted((a, b) => a - b).join(); // = "1,2,5,10"
@@ -771,8 +787,9 @@ for (const [name, score] of Object.entries(scores)) {
 }
 
 /**
-* JSON is a text format for data, based on JavaScript's literal syntax. It is stricter:
-* keys need double quotes, and there are no functions, comments or undefined.
+* JSON is a text format for data, based on JavaScript's literal syntax. It is
+* stricter: keys need double quotes, and there are no functions, comments or
+* undefined.
 **/
 const text = JSON.stringify(scores);
 text; // = '{"andy":3,"james":5}'
@@ -793,7 +810,8 @@ function divide(a, b) {
 try {
     divide(1, 0);
 } catch (error) {
-    console.log(`${error.name}: ${error.message}`); // RangeError: Cannot divide by zero
+    // prints "RangeError: Cannot divide by zero"
+    console.log(`${error.name}: ${error.message}`);
 } finally {
     console.log("this runs either way");
 }
@@ -836,7 +854,8 @@ queued functions one at a time, whenever the current code has finished.
 ```js
 console.log("first");
 setTimeout(() => console.log("fourth"), 0);
-Promise.resolve().then(() => console.log("third")); // promises jump ahead of timers
+// promises jump ahead of timers
+Promise.resolve().then(() => console.log("third"));
 console.log("second");
 ```
 
@@ -880,7 +899,7 @@ async function together() {
     return a + b;
 }
 
-// A rejected promise becomes an exception at the await, so try/catch works as usual
+// A rejected promise becomes an exception at the await, so try/catch works
 async function careful() {
     try {
         await Promise.reject(new Error("no luck"));
@@ -901,7 +920,7 @@ browsers and recent versions of Node.js.
 ```js
 async function getRepo() {
     const response = await fetch("https://api.github.com/repos/nodejs/node");
-    // fetch only rejects if the request itself fails, so check the HTTP status too
+    // fetch only rejects if the request itself fails, so check the status too
     if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
     }
@@ -955,8 +974,8 @@ using `npm` or a similar tool.
 
 ```js
 /**
-* Generators are functions that can pause, producing a series of values on demand.
-* What they return is iterable, so works with for/of and spread.
+* Generators are functions that can pause, producing a series of values on
+* demand. What they return is iterable, so works with for/of and spread.
 **/
 function* countTo(limit) {
     for (let i = 1; i <= limit; i++) {
@@ -971,9 +990,9 @@ function* countTo(limit) {
 "a-b-c".replaceAll("-", "+"); // = "a+b+c"
 
 /**
-* Dates are handled by the Date object, which has some quirks: for example, months are
-* numbered from zero. The newer Temporal API aims to do better, but check that your
-* environment supports it.
+* Dates are handled by the Date object, which has some quirks: for example,
+* months are numbered from zero. The newer Temporal API aims to do better, but
+* check that your environment supports it.
 **/
 new Date(2026, 0, 31).getMonth(); // = 0
 
