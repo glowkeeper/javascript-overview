@@ -121,7 +121,7 @@ JavaScript has a small set of primitive types: `number`, `bigint`, `string`, `bo
 **/
 1 << 2; // = 4
 
-// Precedence is enforced with parentheses.
+// Precedence is enforced with brackets.
 (1 + 3) * 2; // = 8
 
 // There are three special values that aren't ordinary numbers:
@@ -275,7 +275,7 @@ notYet; // = undefined
 // separator
 let first = 2, second = 4;
 
-// There's shorthand for performing math operations on variables:
+// There's shorthand for performing maths operations on variables:
 someVar += 10; // equivalent to someVar = someVar + 10; someVar is 20 now
 someVar *= 10; // now someVar is 200
 
@@ -341,7 +341,7 @@ do {
 
 /**
 * The for loop is the same as C and Java:
-* initialization; continue condition; iteration.
+* initialisation; continue condition; iteration.
 **/
 for (let i = 0; i < 5; i++) {
     // will run 5 times
@@ -411,16 +411,16 @@ volume > 0 ? "noisy" : "quiet"; // = "quiet"
 const grade = "B";
 switch (grade) {
     case "A":
-        console.log("Great job");
+        console.log("Brilliant");
         break;
     case "B":
-        console.log("OK job");
+        console.log("Not bad");
         break;
     case "C":
         console.log("You can do better");
         break;
     default:
-        console.log("Oy vey");
+        console.log("Oh dear");
         break;
 }
 ```
@@ -613,11 +613,11 @@ addTo.apply(greeter, [" And Hello Sun!"]); // = "Hello world! And Hello Sun!"
 const team = {
     name: "Reds",
     players: ["Andy", "James"],
-    roster() {
+    squad() {
         return this.players.map((p) => `${p} (${this.name})`);
     },
 };
-team.roster()[0]; // = "Andy (Reds)"
+team.squad()[0]; // = "Andy (Reds)"
 ```
 
 ## Prototypes and Classes
