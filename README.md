@@ -1040,7 +1040,8 @@ new Intl.NumberFormat("en-GB").format(1234567); // = "1,234,567"
 - [Eloquent JavaScript](https://eloquentjavascript.net/) by Marijn Haverbeke is an excellent book, free to read online
 - [The DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) is where to start with web pages
 - [Node.js Learn](https://nodejs.org/en/learn) is where to start outside the browser
-- [TypeScript](https://www.typescriptlang.org/) adds static types to JavaScript, and is widely used on larger projects
+- [TypeScript](https://www.typescriptlang.org/) adds static types to JavaScript, and is widely used on larger projects.
+  [An Overview of TypeScript](https://github.com/glowkeeper/typescript-overview) carries on from here
 
 ## Attribution and Licence
 
