@@ -561,6 +561,17 @@ const moved = { ...place, city: "Seville" };
 moved.city; // = "Seville"
 place.city; // = "Madrid"
 
+// Shallow means that nested objects and arrays are shared, not copied
+const trip = { sights: ["Prado"] };
+const sameSights = { ...trip };
+sameSights.sights.push("Retiro");
+trip.sights.length; // = 2
+
+// structuredClone makes a deep copy (though it can't copy functions)
+const deep = structuredClone(trip);
+deep.sights.push("Palace");
+trip.sights.length; // = 2
+
 // Objects are compared by identity, not contents
 ({}) === ({}); // = false
 
