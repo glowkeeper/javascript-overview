@@ -536,8 +536,12 @@ const place = { city, country: "Spain" };
 // 'Destructuring' pulls values out of objects (and arrays) into variables
 const { country } = place;
 country; // = "Spain"
+// Arrays are destructured by position, and you can give a default in case a value is missing
 const [gold, silver = "nobody"] = ["Andy"];
-silver; // = "nobody"
+gold; // = "Andy"
+silver; // = "nobody", because the array on the right has no second element, so the default is used
+const [winner, runnerUp = "nobody"] = ["Andy", "James"];
+runnerUp; // = "James", because there is a second element, so the default is ignored
 
 // 'Spread' copies properties into a new object (a shallow copy)
 const moved = { ...place, city: "Seville" };
