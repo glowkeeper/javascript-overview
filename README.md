@@ -507,8 +507,8 @@ counter(); // = 2
 
 ## Objects and `this`
 
-Objects are collections of properties, each a key and a value. They serve both as simple records and as
-the basis of object-oriented programming.
+Objects are collections of properties, each pairing a key with a value. In JavaScript, they serve both
+as simple records and as the building blocks of object-oriented programming.
 
 ```js
 // Keys are strings (or symbols), but quotes aren't needed if they're valid identifiers
