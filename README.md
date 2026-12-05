@@ -575,8 +575,20 @@ trip.sights.length; // = 2
 // Objects are compared by identity, not contents
 ({}) === ({}); // = false
 
-// Objects can contain functions, called methods, which can use this to refer
-// to the object
+```
+
+### Understanding `this`
+
+If you haven't used an object-oriented language, here is the idea. A function stored in an object is
+called a *method*, and it usually needs to work with that object's other properties. The keyword
+`this` is how it refers to them. When you call `greeter.myFunc()`, `this` inside `myFunc` is
+`greeter`, the object before the dot.
+
+If you know Java or C#, beware: JavaScript doesn't put an object's properties in scope inside its
+methods. A bare name such as `myString` is looked up as an ordinary variable, in the function, then
+its surrounding scopes, then the globals. To get the property, you must write `this.myString`.
+
+```js
 const greeter = {
     myString: "Hello world!",
     myFunc() {
@@ -614,10 +626,17 @@ const team = {
     name: "Reds",
     players: ["Andy", "James"],
     squad() {
+        // this is required: a bare players would be a ReferenceError
         return this.players.map((p) => `${p} (${this.name})`);
+    },
+    teamSheet() {
+        // or destructure, so that this is only needed once
+        const { players, name } = this;
+        return players.map((p) => `${p} (${name})`);
     },
 };
 team.squad()[0]; // = "Andy (Reds)"
+team.teamSheet()[1]; // = "James (Reds)"
 ```
 
 ## Prototypes and Classes
