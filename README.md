@@ -680,7 +680,7 @@ mixed.length; // = 2
 [0, ...[1, 2], 3].length; // = 4
 ```
 
-Much everyday JavaScript consists of passing small functions to array methods, instead of writing loops.
+Much of everyday JavaScript consists of passing small functions to array methods instead of writing loops.
 
 ```js
 const numbers = [5, 1, 10, 2];
