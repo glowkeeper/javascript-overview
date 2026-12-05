@@ -1042,6 +1042,8 @@ new Intl.NumberFormat("en-GB").format(1234567); // = "1,234,567"
 - [Node.js Learn](https://nodejs.org/en/learn) is where to start outside the browser
 - [TypeScript](https://www.typescriptlang.org/) adds static types to JavaScript, and is widely used on larger projects.
   [An Overview of TypeScript](https://github.com/glowkeeper/typescript-overview) carries on from here
+- [React](https://react.dev/) is a library for building user interfaces.
+  [An Overview of React](https://github.com/glowkeeper/react-overview) carries on from here
 
 ## Attribution and Licence
 
