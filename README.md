@@ -16,8 +16,8 @@ It is adapted from [Learn X in Y minutes, Where X=javascript](https://learnxinym
 - [Logic and Control Structures](#logic-and-control-structures)
 - [Functions and Closures](#functions-and-closures)
 - [Objects and `this`](#objects-and-this)
-- [Prototypes and Classes](#prototypes-and-classes)
 - [Arrays and Other Collections](#arrays-and-other-collections)
+- [Prototypes and Classes](#prototypes-and-classes)
 - [Handling Errors](#handling-errors)
 - [Asynchronous JavaScript](#asynchronous-javascript)
 - [Modules](#modules)
@@ -639,6 +639,102 @@ team.squad()[0]; // = "Andy (Reds)"
 team.teamSheet()[1]; // = "James (Reds)"
 ```
 
+## Arrays and Other Collections
+
+### Arrays
+
+```js
+// Arrays are ordered lists of values of any type.
+const myArray = ["Hello", 45, true];
+
+// Array indices start at zero (unfortunately).
+myArray[0]; // = "Hello"
+
+// at() also accepts negative numbers, which count back from the end
+myArray.at(-1); // = true: the last element
+myArray[-1]; // = undefined: square brackets can't do this
+
+// Arrays are mutable and of variable length.
+myArray.push("World");
+myArray.length; // = 4
+
+// Add or remove elements at either end
+myArray.unshift(3); // add to the front
+myArray.shift(); // = 3
+myArray.push(3); // add to the back
+myArray.pop(); // = 3
+
+const mixed = [32, false, "js", 12, 56, 90];
+
+// Join the elements into a string
+mixed.join(";"); // = "32;false;js;12;56;90"
+
+// slice copies part of an array, from index 1 (included) to 4 (excluded)
+mixed.slice(1, 4).join(); // = "false,js,12"
+
+// splice changes the array itself: here, removing 4 elements from index 2
+mixed.splice(2, 4).join(); // = "js,12,56,90"
+mixed.length; // = 2
+
+// Spread works on arrays too
+[0, ...[1, 2], 3].length; // = 4
+```
+
+Much everyday JavaScript consists of passing small functions to array methods, instead of writing loops.
+
+```js
+const numbers = [5, 1, 10, 2];
+
+numbers.map((x) => x * 2).join(); // = "10,2,20,4"
+numbers.filter((x) => x > 2).join(); // = "5,10"
+numbers.reduce((sum, x) => sum + x, 0); // = 18
+numbers.find((x) => x > 4); // = 5
+numbers.some((x) => x > 9); // = true
+numbers.every((x) => x > 1); // = false
+numbers.includes(10); // = true
+numbers.forEach((x) => console.log(x));
+
+/**
+* Beware: by default, sort compares elements as strings. Pass a comparison
+* function for numbers. sort also changes the array itself, whereas toSorted
+* returns a sorted copy.
+**/
+numbers.toSorted().join(); // = "1,10,2,5"
+numbers.toSorted((a, b) => a - b).join(); // = "1,2,5,10"
+numbers.join(); // = "5,1,10,2"
+```
+
+### Maps, Sets and JSON
+
+```js
+// A Map is a dictionary whose keys can be of any type, and which knows its size
+const ages = new Map([["Andy", 30]]);
+ages.set("James", 25);
+ages.get("James"); // = 25
+ages.has("Nathan"); // = false
+ages.size; // = 2
+
+// A Set holds unique values
+const unique = new Set([1, 2, 2, 3]);
+unique.size; // = 3
+unique.has(2); // = true
+
+// Object.keys, Object.values and Object.entries turn objects into arrays
+const scores = { andy: 3, james: 5 };
+for (const [name, score] of Object.entries(scores)) {
+    console.log(`${name}: ${score}`);
+}
+
+/**
+* JSON is a text format for data, based on JavaScript's literal syntax. It is
+* stricter: keys need double quotes, and there are no functions, comments or
+* undefined.
+**/
+const text = JSON.stringify(scores);
+text; // = '{"andy":3,"james":5}'
+JSON.parse(text).james; // = 5
+```
+
 ## Prototypes and Classes
 
 Where many languages build objects from classes, JavaScript links objects to other objects. Each object
@@ -731,99 +827,6 @@ nathan instanceof Person; // = true
 // Unlike function declarations, classes can't be used before they're defined
 // new Rectangle(); // ReferenceError
 class Rectangle {}
-```
-
-## Arrays and Other Collections
-
-### Arrays
-
-```js
-// Arrays are ordered lists of values of any type.
-const myArray = ["Hello", 45, true];
-
-// Array indices start at zero (unfortunately).
-myArray[0]; // = "Hello"
-myArray.at(-1); // = true
-
-// Arrays are mutable and of variable length.
-myArray.push("World");
-myArray.length; // = 4
-
-// Add or remove elements at either end
-myArray.unshift(3); // add to the front
-myArray.shift(); // = 3
-myArray.push(3); // add to the back
-myArray.pop(); // = 3
-
-const mixed = [32, false, "js", 12, 56, 90];
-
-// Join the elements into a string
-mixed.join(";"); // = "32;false;js;12;56;90"
-
-// slice copies part of an array, from index 1 (included) to 4 (excluded)
-mixed.slice(1, 4).join(); // = "false,js,12"
-
-// splice changes the array itself: here, removing 4 elements from index 2
-mixed.splice(2, 4).join(); // = "js,12,56,90"
-mixed.length; // = 2
-
-// Spread works on arrays too
-[0, ...[1, 2], 3].length; // = 4
-```
-
-Much everyday JavaScript consists of passing small functions to array methods, instead of writing loops.
-
-```js
-const numbers = [5, 1, 10, 2];
-
-numbers.map((x) => x * 2).join(); // = "10,2,20,4"
-numbers.filter((x) => x > 2).join(); // = "5,10"
-numbers.reduce((sum, x) => sum + x, 0); // = 18
-numbers.find((x) => x > 4); // = 5
-numbers.some((x) => x > 9); // = true
-numbers.every((x) => x > 1); // = false
-numbers.includes(10); // = true
-numbers.forEach((x) => console.log(x));
-
-/**
-* Beware: by default, sort compares elements as strings. Pass a comparison
-* function for numbers. sort also changes the array itself, whereas toSorted
-* returns a sorted copy.
-**/
-numbers.toSorted().join(); // = "1,10,2,5"
-numbers.toSorted((a, b) => a - b).join(); // = "1,2,5,10"
-numbers.join(); // = "5,1,10,2"
-```
-
-### Maps, Sets and JSON
-
-```js
-// A Map is a dictionary whose keys can be of any type, and which knows its size
-const ages = new Map([["Andy", 30]]);
-ages.set("James", 25);
-ages.get("James"); // = 25
-ages.has("Nathan"); // = false
-ages.size; // = 2
-
-// A Set holds unique values
-const unique = new Set([1, 2, 2, 3]);
-unique.size; // = 3
-unique.has(2); // = true
-
-// Object.keys, Object.values and Object.entries turn objects into arrays
-const scores = { andy: 3, james: 5 };
-for (const [name, score] of Object.entries(scores)) {
-    console.log(`${name}: ${score}`);
-}
-
-/**
-* JSON is a text format for data, based on JavaScript's literal syntax. It is
-* stricter: keys need double quotes, and there are no functions, comments or
-* undefined.
-**/
-const text = JSON.stringify(scores);
-text; // = '{"andy":3,"james":5}'
-JSON.parse(text).james; // = 5
 ```
 
 ## Handling Errors
